@@ -1,0 +1,307 @@
+/* Base Layout */
+.splitLayout {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  background-color: #0f172a;
+  /* Dark background */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+/* Left Side - Brand Section */
+.brandSection {
+  flex: 1;
+  display: none;
+  /* Hidden on mobile by default */
+  position: relative;
+  background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+  overflow: hidden;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.brandOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.brandContent {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  color: white;
+  padding: 2rem;
+}
+
+.brandTitle {
+  font-size: 5rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -2px;
+  background: linear-gradient(to bottom, #ffffff, #e0e7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+.brandSubtitle {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 1rem;
+  font-weight: 400;
+}
+
+/* Right Side - Form Section */
+.formSection {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background-color: #0f0c29;
+  /* Deep dark bg */
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 440px;
+  padding: 3rem;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Role Tabs */
+.roleTabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.4rem;
+  border-radius: 12px;
+}
+
+.roleTab {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #94a3b8;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.roleTab:hover {
+  color: #cbd5e1;
+}
+
+.roleTabActive {
+  background: linear-gradient(to right, #4f46e5, #06b6d4);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Typography */
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.subtitle {
+  color: #94a3b8;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  font-size: 0.975rem;
+}
+
+/* Form Elements */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.inputGroup {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1rem;
+  transition: all 0.2s;
+  outline: none;
+  box-sizing: border-box;
+  /* Important for padding */
+}
+
+.input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.button {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 0.875rem;
+  background: linear-gradient(to right, #4f46e5, #06b6d4);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+}
+
+.button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Google Button */
+.googleButton {
+  margin-top: 1.5rem;
+  width: 100%;
+  padding: 0.875rem;
+  background: white;
+  border: none;
+  border-radius: 12px;
+  color: #1e293b;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  transition: all 0.2s;
+}
+
+.googleButton:hover {
+  background: #f8fafc;
+  transform: translateY(-1px);
+}
+
+.googleIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Footer & Error */
+.footer {
+  margin-top: 2rem;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.toggleBtn {
+  background: none;
+  border: none;
+  color: #6366f1;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 0.5rem;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.toggleBtn:hover {
+  color: #818cf8;
+  text-decoration: underline;
+}
+
+.errorMessage {
+  background: rgba(220, 38, 38, 0.1);
+  color: #f87171;
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  text-align: center;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+/* Media Queries */
+
+/* Tablet & Up: Show branding section */
+@media (min-width: 768px) {
+  .brandSection {
+    display: flex;
+  }
+
+  .loginCard {
+    padding: 4rem;
+    /* More breathing room on larger screens */
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+  .splitLayout {
+    flex-direction: column;
+  }
+
+  .formSection {
+    padding: 1rem;
+    flex: auto;
+    /* Take full height available */
+    align-items: center;
+    /* Center vertically on mobile too, or flex-start */
+  }
+
+  .loginCard {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    /* Slightly clearer on mobile */
+    border: none;
+    box-shadow: none;
+    width: 100%;
+  }
+
+  .brandTitle {
+    font-size: 3rem;
+  }
+}

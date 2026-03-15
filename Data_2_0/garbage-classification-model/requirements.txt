@@ -1,0 +1,6 @@
+tensorflow==2.17.0
+keras==3.10.0
+numpy<2.0.0
+streamlit
+opencv-python-headless
+pillow

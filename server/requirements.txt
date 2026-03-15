@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+pymongo
+pydantic
+python-dotenv
+python-multipart
+passlib[bcrypt]
+python-jose[cryptography]
+google-generativeai
+google-genai
+pillow
+opencv-python
+easyocr
+numpy
+py-algorand-sdk
